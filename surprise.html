@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Surprise Video 🎁 | Rohita's Birthday</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">🎉 Rohita's Birthday 🎉</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">🏠 Home</a></li>
+                <li><a href="gallery.html">📸 Gallery</a></li>
+                <li><a href="memories.html">💭 Memories</a></li>
+                <li><a href="messages.html">💌 Messages</a></li>
+                <li><a href="about.html">👯 About Us</a></li>
+                <li><a href="surprise.html" class="active">🎁 Surprise</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1 class="title">🎁 Your Special Surprise! 🎁</h1>
+            <p class="subtitle">Open the gift box to reveal your surprise video</p>
+        </header>
+
+        <main>
+            <section class="surprise-section">
+                <div class="gift-box-container">
+                    <div class="gift-box" id="giftBox">
+                        <div class="gift-box-top" id="giftBoxTop">
+                            <div class="gift-ribbon"></div>
+                            <div class="gift-bow"></div>
+                        </div>
+                        <div class="gift-box-body"></div>
+                    </div>
+                    
+                    <button class="open-btn" id="openBtn" onclick="startCountdown()">
+                        🎉 OPEN THE GIFT 🎉
+                    </button>
+                </div>
+
+                <!-- Countdown Display -->
+                <div class="countdown-display" id="countdownDisplay" style="display: none;">
+                    <div class="countdown-number" id="countdownNumber">3</div>
+                </div>
+
+                <!-- Video Container -->
+                <div class="video-section" id="videoSection" style="display: none;">
+                    <h2>💕 Here's Your Surprise! 💕</h2>
+                    <div class="video-container-surprise">
+                        <video id="surpriseVideo" width="100%" controls style="border-radius: 20px; box-shadow: 0 20px 60px rgba(255, 71, 87, 0.4);">
+                            <source src="surprise_video.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <p class="video-message">Thank you for exploring all the pages! This video is made with all my love for you! ❤️</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Made with ❤️ by your best friend</p>
+            <p>Forever friends since 9th standard 👯</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Countdown and video reveal function
+        function startCountdown() {
+            const openBtn = document.getElementById('openBtn');
+            const countdownDisplay = document.getElementById('countdownDisplay');
+            const countdownNumber = document.getElementById('countdownNumber');
+            const giftBox = document.getElementById('giftBox');
+            const videoSection = document.getElementById('videoSection');
+            
+            openBtn.style.display = 'none';
+            countdownDisplay.style.display = 'block';
+            
+            let count = 3;
+            
+            const countdownInterval = setInterval(() => {
+                countdownNumber.textContent = count;
+                countdownNumber.style.animation = 'none';
+                setTimeout(() => {
+                    countdownNumber.style.animation = 'countdownPulse 1s ease-out';
+                }, 10);
+                
+                count--;
+                
+                if (count < 0) {
+                    clearInterval(countdownInterval);
+                    countdownDisplay.style.display = 'none';
+                    
+                    // Open gift box animation
+                    giftBox.style.animation = 'giftBoxOpen 0.8s ease-out forwards';
+                    
+                    // Show video after animation
+                    setTimeout(() => {
+                        videoSection.style.display = 'block';
+                        videoSection.style.animation = 'slideUp 0.8s ease-out';
+                        
+                        // Trigger celebration burst
+                        createConfetti();
+                        
+                        // Auto play video
+                        const video = document.getElementById('surpriseVideo');
+                        video.play();
+                    }, 800);
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
